@@ -5,9 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Asynchronous Data Simulator</title>
+    <strong>
+        <link rel="stylesheet" href="asynchronousdatasimulator.css">
+    </strong>
 </head>
 
 <body>
+
     <div id="data"></div>
     <div id="slowdata"></div>
     <script>
@@ -85,14 +89,19 @@
         }
     </script>
 
-    <button onclick="displayData(getData, 'data')">fast success</button>
-    <button onclick="displayData(getslowData, 'slowdata')">slow success</button>
+    <button onclick="displayData(getData, 'data')" , ondblclick="alert('you only need to press once')">fast
+        success</button>
+    <button onclick="displayData(getslowData, 'slowdata')" , ondblclick="alert('you only need to press once')">slow
+        success</button>
     <button
         onclick="document.querySelector('#data').textContent = ''; document.querySelector('#slowdata').textContent = ''">clear
         data</button>
-    <label for="input">type something:</label>
-    <input type="text" id="input" name="input" placeholder="search something" />
-    <button id="saveButton" onclick="saveData(document.querySelector('#input').value)">Save</button>
+    <label for="input">type asynchronoussimulator:</label>
+    <input type="text" id="input" name="input" placeholder="type asynchronoussimulator..." />
+    <button id="saveButton"
+        onclick="saveData(document.querySelector('#input').value); displayData(saveData, 'data')">Save</button>
 </body>
+
+</html>
 
 </html>
