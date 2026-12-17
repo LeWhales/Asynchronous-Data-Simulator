@@ -24,3 +24,7 @@ async function getData() {
         }
 
         displayData();
+<button onclick="document.querySelector('#data').textContent = 'Loading...'; getData();">fast success</button>
+    <button onclick="document.querySelector('#slowdata').textContent = 'Loading...'; getslowData();">slow
+        success</button>
+    <button onclick="document.querySelector('#data').textContent = ''">Clear Data</button>
