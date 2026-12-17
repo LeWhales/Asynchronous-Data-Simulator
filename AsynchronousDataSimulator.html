@@ -9,13 +9,14 @@
 
 <body>
     <div id="data"></div>
+    <div id="slowdata"></div>
     <script>
         async function getData() {
-
+            return "AsyncDataSimulator";
             // Simulate an asynchronous operation (e.g., fetching data from an API)
             return new Promise((resolve, reject) => {
                 setTimeout(() => {
-                    const success = true; // Change this to true to simulate success
+                    const success = true; // Change this to true to simulate failure
                     if (success) {
                         resolve("Sample Data");
                     } else {
@@ -23,12 +24,12 @@
                     }
                 }, 1000); // Simulate a delay of 1 second
             });
-            return "AsyncDataSimulator";
+
         }
 
         async function getslowData() {
 
-            // Simulate an asynchronous operation (e.g., fetching data from an API)
+            // Simulate an asynchronous operation (fetching data from an API)
             return new Promise((resolve, reject) => {
                 setTimeout(() => {
                     const success = true; // Change this to true to simulate success
@@ -42,21 +43,10 @@
             return "AsyncDataSimulator";
         }
 
-        async function displayData(getData) {
-            const data = document.querySelector('#data');
-            data.textContent = 'Loading...';
-
-            try {
-                data.textContent = await getData();
-            } catch (error) {
-                const message = error instanceof Error ? error.message : String(error);
-                data.textContent = `Error: ${message}`;
-            }
-        }
-
     </script>
-    <button onclick="displayData(getData)">fast success</button>
-    <button onclick="displayData(getslowData)">slow success</button>
+    <button onclick="document.querySelector('#data').textContent = 'Loading...'; getData();">fast success</button>
+    <button onclick="document.querySelector('#slowdata').textContent = 'Loading...'; getslowData();">slow
+        success</button>
     <button onclick="document.querySelector('#data').textContent = ''">Clear Data</button>
 </body>
 
