@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asynchronous Data Simulator</title>
+</head>
+
+<body>
+    <div id="data"></div>
+    <script>
+        async function getData() {
+
+            // Simulate an asynchronous operation (e.g., fetching data from an API)
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    const success = true; // Change this to true to simulate success
+                    if (success) {
+                        resolve("Sample Data");
+                    } else {
+                        reject("Failed to fetch data");
+                    }
+                }, 1000); // Simulate a delay of 1 second
+            });
+            return "AsyncDataSimulator";
+        }
+
+        async function getslowData() {
+
+            // Simulate an asynchronous operation (e.g., fetching data from an API)
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    const success = true; // Change this to true to simulate success
+                    if (success) {
+                        resolve("Sample Data");
+                    } else {
+                        reject("Failed to fetch data");
+                    }
+                }, 2000); // Simulate a delay of 2 seconds
+            });
+            return "AsyncDataSimulator";
+        }
+
+    </script>
+    <button onclick="document.querySelector('#data').textContent = 'Loading...'; getData();">fast success</button>
+    <button onclick="document.querySelector('#data').textContent = 'Loading...'; getslowData();">slow success</button>
+    <button onclick="document.querySelector('#data').textContent = ''">Clear Data</button>
+</body>
+
+</html>
+
+</html>
