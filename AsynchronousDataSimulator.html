@@ -42,9 +42,21 @@
             return "AsyncDataSimulator";
         }
 
+        async function displayData(getData) {
+            const data = document.querySelector('#data');
+            data.textContent = 'Loading...';
+
+            try {
+                data.textContent = await getData();
+            } catch (error) {
+                const message = error instanceof Error ? error.message : String(error);
+                data.textContent = `Error: ${message}`;
+            }
+        }
+
     </script>
-    <button onclick="document.querySelector('#data').textContent = 'Loading...'; getData();">fast success</button>
-    <button onclick="document.querySelector('#data').textContent = 'Loading...'; getslowData();">slow success</button>
+    <button onclick="displayData(getData)">fast success</button>
+    <button onclick="displayData(getslowData)">slow success</button>
     <button onclick="document.querySelector('#data').textContent = ''">Clear Data</button>
 </body>
 
