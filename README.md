@@ -25,3 +25,5 @@ Submission package
     README with purpose, setup, operation, and known limitations.
     tests.md with input, expected result, actual result, and pass/fail for each case.
     A short explanation identifying the most difficult decision and the evidence used.
+
+I think the hardest part: Prevent duplicate submissions and stale search results. and out of order search. for the first part, i wasnt sure how to start at first, i wasnt sure if its one date point at a time or multiple.
