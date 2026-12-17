@@ -84,14 +84,15 @@
             });
         }
     </script>
-    <label for="input">type something:</label>
-    <input type="text" id="input" name="input" placeholder="search something" />
+
     <button onclick="displayData(getData, 'data')">fast success</button>
     <button onclick="displayData(getslowData, 'slowdata')">slow success</button>
     <button
         onclick="document.querySelector('#data').textContent = ''; document.querySelector('#slowdata').textContent = ''">clear
         data</button>
-    <button id="saveButton" onclick="handleSave()">Save</button>
+    <label for="input">type something:</label>
+    <input type="text" id="input" name="input" placeholder="search something" />
+    <button id="saveButton" onclick="saveData(document.querySelector('#input').value)">Save</button>
 </body>
 
 </html>
